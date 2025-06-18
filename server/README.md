@@ -1,121 +1,62 @@
 # QuizMaster Server
 
-Serveur backend pour l'application QuizMaster utilisant Node.js, Express et MySQL avec Sequelize.
-
-## Prérequis
-
-- Node.js (version 14 ou supérieure)
-- MySQL (version 5.7 ou supérieure)
-- npm ou yarn
+Backend server for the QuizMaster application.
 
 ## Installation
 
-1. **Installer les dépendances :**
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+```
 
-2. **Configurer la base de données MySQL :**
-   - Créer une base de données MySQL nommée `quizmaster`
-   - Créer un utilisateur MySQL avec les privilèges appropriés
+## Configuration
 
-3. **Configurer les variables d'environnement :**
-   Créer un fichier `.env` à la racine du projet avec les variables suivantes :
-   ```env
-   # Server Configuration
-   PORT=5000
-   NODE_ENV=development
+1. Copiez le fichier `env.example` vers `.env`
+2. Configurez vos variables d'environnement dans le fichier `.env`
 
-   # JWT Configuration
-   JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
-   JWT_EXPIRES_IN=7d
+## Scripts disponibles
 
-   # MySQL Database Configuration
-   DB_HOST=localhost
-   DB_PORT=3306
-   DB_NAME=quizmaster
-   DB_USER=root
-   DB_PASSWORD=your_password
-   ```
+### Démarrage du serveur
+```bash
+npm start          # Démarre le serveur en mode développement avec nodemon
+npm run dev        # Alias pour npm start
+```
 
-## Démarrage
+### Base de données
 
-1. **Mode développement :**
-   ```bash
-   npm run dev
-   ```
+#### Seeder (données de test)
+```bash
+npm run seed       # Exécute le seeder complet (utilisateurs, questions, badges)
+npm run seed:users # Seulement les utilisateurs de test
+npm run seed:questions # Seulement les questions de test
+npm run seed:badges # Seulement les badges de test
+```
 
-2. **Mode production :**
-   ```bash
-   npm start
-   ```
+#### Migration
+```bash
+npm run migrate    # Exécute les migrations de base de données
+```
 
-Le serveur sera accessible sur `http://localhost:5000`
+## Comptes de test créés par le seeder
 
-## Structure de la base de données
+Après avoir exécuté `npm run seed`, les comptes suivants sont disponibles :
 
-Le serveur utilise Sequelize pour gérer automatiquement la création des tables :
+- **Admin**: `admin@quizmaster.com` / `admin123`
+- **Player 1**: `player1@quizmaster.com` / `player123`
+- **Player 2**: `player2@quizmaster.com` / `player123`
 
-- `users` - Utilisateurs de l'application
-- `questions` - Questions du quiz
-- `scores` - Scores des utilisateurs par catégorie
-- `game_history` - Historique des parties
-- `badges` - Badges disponibles
-- `user_badges` - Association utilisateurs-badges
-- `notifications` - Notifications des utilisateurs
+## Structure du projet
+
+```
+src/
+├── config/          # Configuration de la base de données
+├── middleware/      # Middleware Express
+├── models/          # Modèles Sequelize
+├── routes/          # Routes API
+├── services/        # Services métier
+├── utils/           # Utilitaires (seeder, migrations)
+└── index.js         # Point d'entrée de l'application
+```
 
 ## API Endpoints
 
-### Authentification
-- `POST /api/auth/register` - Inscription
-- `POST /api/auth/login` - Connexion
-- `GET /api/auth/me` - Profil utilisateur
-
-### Utilisateurs
-- `GET /api/users` - Liste des utilisateurs (admin)
-- `GET /api/users/profile` - Profil utilisateur
-- `PUT /api/users/profile` - Mise à jour du profil
-- `PUT /api/users/change-password` - Changement de mot de passe
-- `GET /api/users/stats` - Statistiques utilisateur
-
-### Questions
-- `POST /api/questions` - Créer une question (admin)
-- `GET /api/questions` - Liste des questions (admin)
-- `GET /api/questions/:id` - Détails d'une question (admin)
-- `PUT /api/questions/:id` - Modifier une question (admin)
-- `DELETE /api/questions/:id` - Supprimer une question (admin)
-
-### Quiz
-- `POST /api/quiz/start` - Démarrer un quiz
-- `POST /api/quiz/:gameId/submit` - Soumettre les réponses
-- `GET /api/quiz/leaderboard/:category` - Classement par catégorie
-- `GET /api/quiz/history` - Historique des parties
-
-### Badges
-- `POST /api/badges` - Créer un badge (admin)
-- `GET /api/badges` - Liste des badges
-- `GET /api/badges/my-badges` - Badges de l'utilisateur
-- `PUT /api/badges/:id` - Modifier un badge (admin)
-- `DELETE /api/badges/:id` - Supprimer un badge (admin)
-- `POST /api/badges/check-awards` - Vérifier les badges à attribuer
-
-### Notifications
-- `GET /api/notifications` - Notifications de l'utilisateur
-- `PATCH /api/notifications/:id/read` - Marquer comme lu
-- `PATCH /api/notifications/read-all` - Tout marquer comme lu
-- `DELETE /api/notifications/:id` - Supprimer une notification
-- `DELETE /api/notifications/delete-all` - Supprimer toutes les notifications
-- `GET /api/notifications/unread-count` - Nombre de notifications non lues
-
-## Migration depuis MongoDB
-
-Si vous migrez depuis MongoDB, assurez-vous de :
-
-1. Sauvegarder vos données MongoDB
-2. Créer les tables MySQL avec Sequelize
-3. Migrer les données vers MySQL
-4. Mettre à jour les configurations de connexion
-
-## Support
-
-Pour toute question ou problème, consultez la documentation ou contactez l'équipe de développement. 
+Consultez le fichier `docs/routes.md` pour la documentation complète des endpoints API. 

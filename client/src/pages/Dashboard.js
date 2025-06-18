@@ -16,7 +16,9 @@ import {
 import {
   EmojiEvents as TrophyIcon,
   Timer as TimerIcon,
-  Star as StarIcon
+  Star as StarIcon,
+  Add as AddIcon,
+  Person as PersonIcon
 } from '@mui/icons-material';
 import Layout from '../components/Layout';
 import { getUserStats } from '../store/slices/scoreSlice';
@@ -142,7 +144,7 @@ const Dashboard = () => {
             <Typography variant="h6" gutterBottom>
               Actions rapides
             </Typography>
-            <Box sx={{ display: 'flex', gap: 2 }}>
+            <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
               <Button
                 variant="contained"
                 color="primary"
@@ -156,6 +158,37 @@ const Dashboard = () => {
               >
                 Voir le classement
               </Button>
+              
+              <Button
+                variant="outlined"
+                onClick={() => navigate('/history')}
+              >
+                Voir l'historique
+              </Button>
+              
+              {/* Bouton Ajouter Question - visible seulement pour les admins */}
+              {user?.role === 'admin' && (
+                <Button
+                  variant="outlined"
+                  color="secondary"
+                  startIcon={<AddIcon />}
+                  onClick={() => navigate('/add-question')}
+                >
+                  Ajouter Question
+                </Button>
+              )}
+              
+              {/* Bouton Gérer Utilisateurs - visible seulement pour les admins */}
+              {user?.role === 'admin' && (
+                <Button
+                  variant="outlined"
+                  color="info"
+                  startIcon={<PersonIcon />}
+                  onClick={() => navigate('/users')}
+                >
+                  Gérer Utilisateurs
+                </Button>
+              )}
             </Box>
           </Paper>
         </Grid>

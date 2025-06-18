@@ -8,6 +8,7 @@ import 'react-toastify/dist/ReactToastify.css';
 // Components
 import Layout from './components/Layout';
 import PrivateRoute from './components/PrivateRoute';
+import AdminRoute from './components/AdminRoute';
 
 // Pages
 import Login from './pages/Login';
@@ -16,6 +17,12 @@ import Dashboard from './pages/Dashboard';
 import Play from './pages/Play';
 import Results from './pages/Results';
 import Leaderboard from './pages/Leaderboard';
+import AddQuestion from './pages/AddQuestion';
+import QuestionManagement from './pages/QuestionManagement';
+import Profile from './pages/Profile';
+import Badges from './pages/Badges';
+import UserManagement from './pages/UserManagement';
+import History from './pages/History';
 
 // Theme configuration
 const theme = createTheme({
@@ -98,6 +105,42 @@ function App() {
           <Route path="/leaderboard" element={
             <PrivateRoute>
               <Leaderboard />
+            </PrivateRoute>
+          } />
+
+          <Route path="/add-question" element={
+            <AdminRoute>
+              <AddQuestion />
+            </AdminRoute>
+          } />
+
+          <Route path="/questions" element={
+            <AdminRoute>
+              <QuestionManagement />
+            </AdminRoute>
+          } />
+
+          <Route path="/profile" element={
+            <PrivateRoute>
+              <Profile />
+            </PrivateRoute>
+          } />
+
+          <Route path="/badges" element={
+            <PrivateRoute>
+              <Badges />
+            </PrivateRoute>
+          } />
+
+          <Route path="/users" element={
+            <AdminRoute>
+              <UserManagement />
+            </AdminRoute>
+          } />
+
+          <Route path="/history" element={
+            <PrivateRoute>
+              <History />
             </PrivateRoute>
           } />
           

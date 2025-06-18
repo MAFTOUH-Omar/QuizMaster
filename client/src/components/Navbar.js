@@ -16,7 +16,10 @@ import {
   AccountCircle,
   Dashboard as DashboardIcon,
   Leaderboard as LeaderboardIcon,
-  ExitToApp as LogoutIcon
+  Add as AddIcon,
+  ExitToApp as LogoutIcon,
+  ManageAccounts,
+  History as HistoryIcon
 } from '@mui/icons-material';
 import { logout } from '../store/slices/authSlice';
 import NotificationCenter from './NotificationCenter';
@@ -68,6 +71,33 @@ const Navbar = () => {
             >
               Classement
             </Button>
+            <Button
+              color="inherit"
+              startIcon={<HistoryIcon />}
+              onClick={() => navigate('/history')}
+            >
+              Historique
+            </Button>
+
+            {user?.role === 'admin' && (
+              <Button
+                color="inherit"
+                startIcon={<AddIcon />}
+                onClick={() => navigate('/add-question')}
+              >
+                Ajouter Question
+              </Button>
+            )}
+
+            {user?.role === 'admin' && (
+              <Button
+                color="inherit"
+                startIcon={<ManageAccounts />}
+                onClick={() => navigate('/questions')}
+              >
+                Manage Question
+              </Button>
+            )}
 
             <NotificationCenter />
 
@@ -104,6 +134,22 @@ const Navbar = () => {
               }}>
                 Badges
               </MenuItem>
+              {user?.role === 'admin' && (
+                <MenuItem onClick={() => {
+                  handleClose();
+                  navigate('/users');
+                }}>
+                  Gérer Utilisateurs
+                </MenuItem>
+              )}
+              {user?.role === 'admin' && (
+                <MenuItem onClick={() => {
+                  handleClose();
+                  navigate('/questions');
+                }}>
+                  Gérer Questions
+                </MenuItem>
+              )}
               <MenuItem onClick={handleLogout}>
                 <LogoutIcon sx={{ mr: 1 }} />
                 Déconnexion

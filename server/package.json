@@ -6,7 +6,10 @@
   "scripts": {
     "start": "nodemon src/index.js",
     "dev": "nodemon src/index.js",
-    "seed": "node -e \"require('./src/utils/seed').runSeed().then(() => process.exit(0)).catch(() => process.exit(1))\"",
+    "seed": "node scripts/seed.js",
+    "seed:users": "node -e \"require('./src/utils/seed').seedUsers().then(() => process.exit(0)).catch(() => process.exit(1))\"",
+    "seed:questions": "node -e \"require('./src/utils/seed').seedQuestions().then(() => process.exit(0)).catch(() => process.exit(1))\"",
+    "seed:badges": "node -e \"require('./src/utils/seed').seedBadges().then(() => process.exit(0)).catch(() => process.exit(1))\"",
     "migrate": "node -e \"require('./src/utils/migration').runMigration().then(() => process.exit(0)).catch(() => process.exit(1))\""
   },
   "dependencies": {
